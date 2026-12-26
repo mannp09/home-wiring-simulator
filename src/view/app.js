@@ -21,6 +21,8 @@ const SURGE_MS = 340;
 const STEP_MS = 720;
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
+const isFinished = (job, state) => checkGoals(job, state).every(({ met }) => met);
+
 export class App {
   /** @param stage the 3D view, or null when the browser cannot draw it */
   constructor({ stage, nextOf, onSolved, onMenu }) {
@@ -66,9 +68,11 @@ export class App {
 
   /** @param saved a wiring read from a link */
   open(job, saved = null) {
-    Object.assign(this, { job, next: this.nextOf(job), history: [], picked: null, tested: {}, solved: false, view: 'wall', touched: false });
+    Object.assign(this, { job, next: this.nextOf(job), history: [], picked: null, tested: {}, solved: false, given: false, view: 'wall', touched: false });
     this.turn += 1; // anything still playing belongs to the last job
     this.run = saved ? resumeJob(job, saved) : startJob(job);
+    // A circuit that arrives finished in a link earns nothing until it is taken apart and remade.
+    if (saved && isFinished(job, this.run.state)) this.given = this.solved = true;
     this.stage?.load(job);
     this.controls.load(job);
     this.showLive = false;
@@ -287,7 +291,9 @@ export class App {
     const { state, solution } = this.run;
     const rows = survey(job, state);
     const goals = checkGoals(job, state, rows);
-    const justSolved = !this.solved && goals.every(({ met }) => met);
+    const finished = goals.every(({ met }) => met);
+    if (this.given && !finished) this.given = this.solved = false;
+    const justSolved = !this.solved && finished;
     if (justSolved) this.solved = true;
     stage?.show(state, solution, { live: this.showLive && !this.mystery, flow: !this.mystery });
     if (this.picked) stage?.ring(this.targets);
