@@ -12,8 +12,7 @@ import { Rig } from './scene/camera.js';
 import { centerOf, looseSpot, spotOf, wallWidth } from './scene/layout.js';
 import { endsOf, isEnd, screwsOf } from '../core/wiring.js';
 
-const WIDE = { turn: -0.24, tilt: 0.1 };
-const CLOSE = { turn: -0.13, tilt: 0.07 };
+const AHEAD = { turn: 0, tilt: 0 }; // every view opens square to the wall
 const HAND_Z = 1.7; // how far in front of the wall a held wire floats
 
 export class Stage {
@@ -113,8 +112,7 @@ export class Stage {
     const aspect = this.rig.camera.aspect;
     if (id === 'wall') {
       const width = wallWidth(this.job);
-      // The near end looks bigger at this angle, so aim a little toward it.
-      this.rig.look({ x: -width * 0.022, y: 5.95, z: 0, width: width * 1.05 + 1.2, height: 13.8 }, WIDE, this.still || jump);
+      this.rig.look({ x: 0, y: 5.95, z: 0, width: width * 1.05 + 1.2, height: 13.8 }, AHEAD, this.still || jump);
     } else {
       const { part } = this.job.boxes.find((box) => box.id === id);
       const [x, y] = centerOf(this.job, id);
@@ -124,7 +122,7 @@ export class Stage {
       const frame = { panel: { y, height: 8 }, light: { y: y - 1.5, height: 9.6 } }[part] ?? { y: y - 0.05, height: 7.1 };
       // Never let the empty room past the end of the wall take up the picture.
       const edge = Math.max(0, (wallWidth(this.job) - frame.height * aspect) / 2);
-      this.rig.look({ x: Math.max(-edge, Math.min(edge, x + lean)), z: 0.6, width: 5, ...frame }, CLOSE, this.still || jump);
+      this.rig.look({ x: Math.max(-edge, Math.min(edge, x + lean)), z: 0.6, width: 5, ...frame }, AHEAD, this.still || jump);
     }
     this.wake();
   }

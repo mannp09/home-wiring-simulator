@@ -9,7 +9,7 @@ const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 export class Rig {
   constructor() {
     this.camera = new THREE.PerspectiveCamera(24, 1, 1, 200);
-    this.now = { x: 0, y: 6, z: 0, width: 20, height: 13, turn: -0.2, tilt: 0.1, zoom: 1 };
+    this.now = { x: 0, y: 6, z: 0, width: 20, height: 13, turn: 0, tilt: 0, zoom: 1 };
     this.goal = { ...this.now };
     this.shake = 0;
   }
