@@ -1,8 +1,8 @@
-# 3D Home Wiring Simulator
+# Home Wiring Simulator
 
 **Home wiring in 3D, where a mistake only costs you a breaker.** Open up a wall, make up the boxes yourself, flip the switches and watch what the electricity does.
 
-### [Open The 3D Home Wiring Simulator](https://mannp09.github.io/3d-home-wiring-simulator/)
+### [Open The Home Wiring Simulator](https://mannp09.github.io/home-wiring-simulator/)
 
 ![A cutaway wall with a panel, two switches and a lit bulb, and dots of current moving along the wires](preview.png)
 
@@ -49,8 +49,8 @@ Plain JavaScript modules and three.js. No framework, no build step, nothing load
 ## Run It
 
 ```sh
-git clone https://github.com/mannp09/3d-home-wiring-simulator.git
-cd 3d-home-wiring-simulator
+git clone https://github.com/mannp09/home-wiring-simulator.git
+cd home-wiring-simulator
 npx serve .
 ```
 
