@@ -1,12 +1,12 @@
-# Live Wire
+# 3D Home Wiring Simulator
 
 **Home wiring in 3D, where a mistake only costs you a breaker.** Open up a wall, make up the boxes yourself, flip the switches and watch what the electricity does.
 
-### [Open Live Wire](https://mannp09.github.io/live-wire/)
+### [Open The 3D Home Wiring Simulator](https://mannp09.github.io/3d-home-wiring-simulator/)
 
 ![A cutaway wall with a panel, two switches and a lit bulb, and dots of current moving along the wires](preview.png)
 
-A wiring diagram shows you one right answer. Live Wire lets you try the wrong ones. Every joint you make goes to a circuit solver, so the light, the breaker and the tester all behave the way the circuit says they should, including when the light works and the wiring is still dangerous.
+A wiring diagram shows you one right answer. This one lets you try the wrong ones. Every joint you make goes to a circuit solver, so the light, the breaker and the tester all behave the way the circuit says they should, including when the light works and the wiring is still dangerous.
 
 > **This is a teaching model with US 120 volt colors, not instructions for real work.** Local code and a licensed electrician decide. In a house, never work on a live circuit.
 
@@ -49,8 +49,8 @@ Plain JavaScript modules and three.js. No framework, no build step, nothing load
 ## Run It
 
 ```sh
-git clone https://github.com/mannp09/live-wire.git
-cd live-wire
+git clone https://github.com/mannp09/3d-home-wiring-simulator.git
+cd 3d-home-wiring-simulator
 npx serve .
 ```
 

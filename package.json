@@ -1,5 +1,5 @@
 {
-  "name": "live-wire",
+  "name": "3d-home-wiring-simulator",
   "version": "1.0.0",
   "description": "Home wiring in 3D, where a mistake only costs you a breaker. A circuit solver, six guided jobs and six hidden faults.",
   "type": "module",
