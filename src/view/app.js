@@ -68,7 +68,7 @@ export class App {
 
   /** @param saved a wiring read from a link */
   open(job, saved = null) {
-    Object.assign(this, { job, next: this.nextOf(job), history: [], picked: null, tested: {}, solved: false, given: false, view: 'wall', touched: false });
+    Object.assign(this, { job, next: this.nextOf(job), history: [], picked: null, tested: {}, solved: false, given: false, watching: false, view: 'wall', touched: false });
     this.turn += 1; // anything still playing belongs to the last job
     this.run = saved ? resumeJob(job, saved) : startJob(job);
     // A circuit that arrives finished in a link earns nothing until it is taken apart and remade.
@@ -187,7 +187,8 @@ export class App {
     const { job } = this;
     this.open(job);
     const { turn } = this;
-    this.touched = true;
+    this.touched = this.watching = true;
+    $('stage').scrollIntoView({ block: 'nearest' });
     for (const { box, ...run } of demonstrate(job)) {
       if (this.view !== box) {
         this.lookAt(box);
@@ -200,6 +201,8 @@ export class App {
       await wait(STEP_MS);
       if (turn !== this.turn) return;
     }
+    this.watching = false;
+    this.sound.play('done');
     this.lookAt('wall');
   }
 
@@ -294,7 +297,10 @@ export class App {
     const finished = goals.every(({ met }) => met);
     if (this.given && !finished) this.given = this.solved = false;
     const justSolved = !this.solved && finished;
-    if (justSolved) this.solved = true;
+    if (justSolved) {
+      this.solved = true;
+      this.given = this.watching; // being shown is not the same as doing it
+    }
     stage?.show(state, solution, { live: this.showLive && !this.mystery, flow: !this.mystery });
     if (this.picked) stage?.ring(this.targets);
 
@@ -312,7 +318,7 @@ export class App {
     this.drawKeys();
     this.drawHint();
     history.replaceState(null, '', writeLink(job, state));
-    if (justSolved) this.celebrate();
+    if (justSolved && !this.given) this.celebrate();
   }
 
   async celebrate() {
