@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Live Wire: Home Wiring In 3D</title>
+  <meta name="description" content="Wire a wall in 3D and watch the current run. Switches, travelers, a GFCI and six hidden faults, where a mistake only costs you a breaker.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Live Wire">
+  <meta property="og:description" content="Home wiring in 3D, where a mistake only costs you a breaker.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mannp09.github.io/live-wire/">
+  <meta property="og:image" content="https://mannp09.github.io/live-wire/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/page.css">
+  <link rel="stylesheet" href="styles/bench.css">
+</head>
+<body>
+  <a class="skip" href="#wall">Skip to the wall</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top">Live Wire</a>
+      <nav aria-label="Sections">
+        <a href="#wall">Wall</a>
+        <a href="#positions">Results</a>
+        <a href="#colors">Colors</a>
+        <a href="https://github.com/mannp09/live-wire">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="wall" aria-labelledby="title">
+      <div class="hero">
+        <h1 id="title">Live Wire</h1>
+        <p class="lede">Home wiring in 3D, where a mistake only costs you a breaker.</p>
+      </div>
+
+      <div class="content">
+        <div class="picker">
+          <div class="seg" id="modes" role="group" aria-label="What to do"></div>
+          <div class="tabs" id="tabs" role="group" aria-label="Circuit"></div>
+          <select id="jobs" aria-label="Circuit"></select>
+        </div>
+
+        <div class="bench">
+          <div class="work">
+            <div class="stage" id="stage">
+              <canvas id="canvas" aria-hidden="true"></canvas>
+              <div class="keys" id="keys" role="group" aria-label="Wire ends, screws and switches. Pick one, then pick where it goes."></div>
+              <div class="tip" id="tip" aria-hidden="true" hidden></div>
+              <p class="hint" id="hint"></p>
+              <div class="seg views" id="views" role="group" aria-label="Look at"></div>
+              <p class="missing" id="missing" hidden>This browser cannot draw the 3D wall. Everything else still works: pick a wire end below, then pick where it goes.</p>
+            </div>
+            <p class="say" id="say" role="status"></p>
+            <div class="strip">
+              <div class="group" id="devices" role="group" aria-label="Switches and breaker"></div>
+              <div class="group tools" role="group" aria-label="Tools">
+                <button class="pill" id="tester" type="button" aria-pressed="false">Tester</button>
+                <button class="pill" id="live" type="button" aria-pressed="false">Show Live</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card guide" aria-label="Goal and diagram">
+            <div class="brief" id="brief">
+              <h2 id="job-title"></h2>
+              <p id="job-text"></p>
+            </div>
+            <ul class="goals" id="goals"></ul>
+            <div class="diagram" id="diagram"></div>
+            <div class="actions">
+              <button class="pill" id="show-me" type="button"></button>
+              <button class="cta" id="next" type="button" hidden></button>
+              <button class="round" id="undo" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 0 10h-2"/></svg></button>
+              <button class="round" id="restart" type="button" aria-label="Start over" title="Start Over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7M5 4.5v4h4"/></svg></button>
+              <button class="round" id="sound" type="button" aria-label="Sound" title="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
+            </div>
+          </aside>
+        </div>
+        <p class="note">A teaching model with US 120 volt colors, not instructions for real work. Local code and a licensed electrician decide.</p>
+      </div>
+    </section>
+
+    <section class="tile" id="positions" aria-labelledby="positions-title">
+      <div class="head">
+        <h2 id="positions-title"></h2>
+        <p class="lede" id="positions-text"></p>
+      </div>
+      <div class="content">
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="positions-title">
+          <table id="table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="colors" aria-labelledby="colors-title">
+      <div class="head">
+        <h2 id="colors-title">Four Wires, Four Jobs</h2>
+        <p class="lede">The color says what a wire should be doing. The tester says what it is doing.</p>
+      </div>
+      <div class="content four">
+        <article class="card"><i class="swatch black"></i><h3>Black</h3><p>Hot. It comes from the breaker at 120 volts and is live even when nothing is switched on.</p></article>
+        <article class="card"><i class="swatch red"></i><h3>Red</h3><p>A second hot. It carries the switched half of an outlet, or one of the two travelers between switches.</p></article>
+        <article class="card"><i class="swatch white"></i><h3>White</h3><p>Neutral, the way home. It sits near zero volts and carries the same current as black. With black tape on it, it is a hot.</p></article>
+        <article class="card"><i class="swatch bare"></i><h3>Bare Or Green</h3><p>Ground. It carries nothing until something goes wrong, then gives the current a fast way back to trip the breaker.</p></article>
+      </div>
+    </section>
+
+    <section class="tile" id="model" aria-labelledby="model-title">
+      <div class="head">
+        <h2 id="model-title">Real Physics, Simplified</h2>
+        <p class="lede">Every wire is a resistor. The page solves the voltage at every joint each time you touch something.</p>
+      </div>
+      <div class="content four">
+        <article class="card"><h3>Dots Go One Way</h3><p>Current in a house reverses 120 times a second. The dots follow the hot side out and the neutral home, so the loop is easy to see.</p></article>
+        <article class="card"><h3>Dark Is Not Dead</h3><p>A bulb is only a resistor. Cut the white wire and the full voltage passes through the filament to the far side.</p></article>
+        <article class="card"><h3>Amps Trip Breakers</h3><p>A 60 watt bulb draws half an amp. A short draws hundreds. The slow trip of a mild overload is left out.</p></article>
+        <article class="card"><h3>Milliamps Trip GFCIs</h3><p>Class A devices must hold below 4 milliamps and trip by 6. This one trips at 5, and the page shows it at once.</p></article>
+      </div>
+      <div class="content"><p class="note safety">Pretend wiring, real rules. In a house, turn the breaker off, prove the wire is dead with a meter you have just checked on a live one, and leave the work to a licensed electrician where your code says so. A pen tester can miss a live wire or light up on a dead one. This page is for understanding, not for doing.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="content">
+      <p>Made by <a href="https://mannp.com">Mann Patel</a></p>
+      <p><a href="https://github.com/mannp09/live-wire">Source on GitHub</a></p>
+    </div>
+  </footer>
+  <noscript><p class="noscript">This page needs JavaScript to solve and draw its circuits.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
